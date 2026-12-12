@@ -128,5 +128,76 @@ class Eligibility(unittest.TestCase):
         self.assertEqual(am.hold_labels(self.pr(labels=[{"name": "Do-Not-Merge"}, {"name": "x"}])), ["do-not-merge"])
 
 
+class MergeTimeGuard(unittest.TestCase):
+    """handle() must never merge a PR that is a draft or carries a hold label."""
+
+    def setUp(self):
+        self.saved = {n: getattr(am, n) for n in (
+            "view", "changed_paths", "settle", "head_checks", "merge", "flag", "unflag")}
+        self.merged, self.flagged, self.unflagged = [], [], []
+        am.changed_paths = lambda n: ["recipes/x.json"]
+        am.settle = lambda sha, w, g: ("passed", [])
+        am.head_checks = lambda sha: ([{"name": "ci-gate", "status": "completed", "conclusion": "success"}], [])
+        am.merge = lambda n, pr: self.merged.append(n)
+        am.flag = lambda n, why: self.flagged.append(why)
+        am.unflag = lambda n, pr: self.unflagged.append(n)
+        self.sleep = am.time.sleep
+        am.time.sleep = lambda s: None
+
+    def tearDown(self):
+        for n, f in self.saved.items():
+            setattr(am, n, f)
+        am.time.sleep = self.sleep
+
+    def pr(self, **kw):
+        d = dict(number=1, title="t", state="OPEN", isDraft=False, isCrossRepository=False,
+                 baseRefName="main", headRefOid="abc", author={"login": am.AUTHOR},
+                 labels=[], mergeable="MERGEABLE", mergeStateStatus="CLEAN")
+        d.update(kw)
+        return d
+
+    def views(self, *states):
+        seq = list(states)
+        am.view = lambda n: seq.pop(0) if len(seq) > 1 else seq[0]
+
+    def run_handle(self):
+        return am.handle(1, 0, 0)
+
+    def test_clean_pr_still_merges(self):
+        self.views(self.pr())
+        self.run_handle()
+        self.assertEqual(self.merged, [1])
+
+    def test_hold_label_at_start_blocks(self):
+        for lab in ("needs-director", "do-not-merge", "hold", "Needs-Director"):
+            self.merged.clear()
+            self.views(self.pr(labels=[{"name": lab}]))
+            self.run_handle()
+            self.assertEqual(self.merged, [], lab)
+
+    def test_draft_blocks(self):
+        self.views(self.pr(isDraft=True))
+        self.run_handle()
+        self.assertEqual(self.merged, [])
+
+    def test_label_added_before_final_check_blocks(self):
+        for lab in ("needs-director", "do-not-merge", "hold"):
+            self.merged.clear()
+            self.views(self.pr(), self.pr(), self.pr(labels=[{"name": lab}]))
+            self.run_handle()
+            self.assertEqual(self.merged, [], lab)
+            self.assertEqual(self.unflagged, [], lab)
+
+    def test_turned_draft_before_final_check_blocks(self):
+        self.views(self.pr(), self.pr(), self.pr(isDraft=True))
+        self.run_handle()
+        self.assertEqual(self.merged, [])
+
+    def test_needs_director_is_never_removed(self):
+        self.views(self.pr(labels=[{"name": "needs-director"}]))
+        self.run_handle()
+        self.assertEqual(self.unflagged, [])
+
+
 if __name__ == "__main__":
     unittest.main()
