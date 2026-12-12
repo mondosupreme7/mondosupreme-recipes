@@ -17,18 +17,20 @@ def _throttle(rate=150):
             if len(_times) < rate: _times.append(now); return
             wait = 60 - (now - _times[0]) + 0.05
         time.sleep(wait)
-def get(params, tries=8):
+def get(params, tries=5):
+    last = ''
     q = urllib.parse.urlencode(params)
     for a in range(tries):
         _throttle()
         try:
-            return json.load(urllib.request.urlopen(urllib.request.Request('https://data.alpaca.markets/v2/stocks/bars?' + q, headers=H), timeout=60))
+            return json.load(urllib.request.urlopen(urllib.request.Request('https://data.alpaca.markets/v2/stocks/bars?' + q, headers=H), timeout=30))
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504): time.sleep(2 + 5 * a); continue
             raise RuntimeError(f'HTTP {e.code}')
-        except Exception:
-            time.sleep(2 + 5 * a)
-    raise RuntimeError('failed after retries')
+        except Exception as e:
+            last = type(e).__name__ + ' ' + str(getattr(e, 'reason', ''))[:80]
+            print('retry', a, last, flush=True); time.sleep(2 + 5 * a)
+    raise RuntimeError('failed after retries: ' + last)
 def universe():
     core = re.findall(r'"([A-Z]+)"', re.search(r'CORE = \[(.*?)\]', open(SRC).read(), re.S).group(1))
     return ['SPY'] + [s for s in core if s != 'SPY']
