@@ -35,7 +35,7 @@ jobs:
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
         run: |
           for i in $(seq 1 75); do
-            code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' -H "APCA-API-KEY-ID: $ALPACA_API_KEY_ID" -H "APCA-API-SECRET-KEY: $ALPACA_API_SECRET_KEY" 'https://data.alpaca.markets/v2/stocks/bars?symbols=SPY&timeframe=1Day&limit=1&feed=iex')
+            code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' -H "APCA-API-KEY-ID: $ALPACA_API_KEY_ID" -H "APCA-API-SECRET-KEY: $ALPACA_API_SECRET_KEY" 'https://data.alpaca.markets/v2/stocks/bars?symbols=SPY&timeframe=1Day&limit=1&feed=iex') || true
             echo "probe $i http $code"
             if [ "$code" = "200" ]; then exit 0; fi
             sleep 180
