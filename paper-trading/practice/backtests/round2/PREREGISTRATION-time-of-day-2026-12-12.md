@@ -47,3 +47,14 @@ Written Dec 12, 2026 (ET), **before any variant was run on either window**. Only
 
 ## Code
 The run and analysis scripts are committed in a second commit, with their sha256, before the dev run. Any change after that is listed as a dated amendment in the report.
+
+## Amendment 1 (Dec 12, 2026, before any variant was run)
+- **Daily-bar source narrowed:** the Robinhood daily replies are cut by the connector (about 55 bars per reply when several calls run in parallel), so a full 3.3-year history took 18 calls for SPY alone. To keep usage small, **Robinhood daily bars are used for SPY only** (860 sessions, Jul 3, 2023 to Dec 3, 2026, complete; cross-checked against Alpaca daily); **QQQ, IWM and the 58 other names use Alpaca SIP daily, adjustment=split.** Only scale-free ratios use the daily bars, as stated above.
+- The minute-bar cache is being built by `tod_fetch.py`; a timestamp-unit bug in its first version was fixed and the cache rebuilt before any variant ran. Fetching runs with 3 threads and the simulation with at most 3 worker processes because the machine is shared.
+- No variant definition, parameter, window, cost or pass-bar item changed.
+
+## Frozen code (sha256, committed before the dev run)
+- `tod_fetch.py` 5a98104809a3ac514a3c3713bbf389014d2a90776b97c0bd7833e5d58baad8a0
+- `tod_sim.py` 8361195a1235e911d78da63c150a8b6618cdcf3aae9995ff33d938196811d2cb
+- `tod_analyze.py` 0626c482e1c476672efe578d104e80191457072764ed17aaa7352b446e49076e
+- `rh_cache.py` d2519ae13455b04a618b9dcb1b9ee4107e704483d1974f241f0fc15845355477
