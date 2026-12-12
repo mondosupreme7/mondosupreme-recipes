@@ -1,0 +1,1443 @@
+{
+ "source": "iex",
+ "minCov": 0.85,
+ "dev": {
+  "sessions": 269,
+  "variants": {
+   "V0_baseline": {
+    "book5": {
+     "n": 433,
+     "win": 32.6,
+     "expR": -0.059,
+     "sumR": -25.73,
+     "ci95": [
+      -0.17,
+      0.053
+     ]
+    },
+    "book10": {
+     "n": 421,
+     "win": 30.2,
+     "expR": -0.156,
+     "sumR": -65.73,
+     "ci95": [
+      -0.264,
+      -0.047
+     ]
+    },
+    "vwapRej5": {
+     "n": 59,
+     "win": 16.9,
+     "expR": -0.397,
+     "sumR": -23.43,
+     "ci95": [
+      -0.692,
+      -0.083
+     ]
+    },
+    "vwapRej10": {
+     "n": 61,
+     "win": 13.1,
+     "expR": -0.582,
+     "sumR": -35.5,
+     "ci95": [
+      -0.854,
+      -0.273
+     ]
+    },
+    "rest5": {
+     "n": 374,
+     "win": 35.0,
+     "expR": -0.006,
+     "sumR": -2.3,
+     "ci95": [
+      -0.121,
+      0.11
+     ]
+    },
+    "byQuarter": {
+     "2024Q2": {
+      "n": 23,
+      "expR": -0.156
+     },
+     "2024Q3": {
+      "n": 75,
+      "expR": -0.003
+     },
+     "2024Q4": {
+      "n": 111,
+      "expR": -0.051
+     },
+     "2025Q1": {
+      "n": 86,
+      "expR": -0.076
+     },
+     "2025Q2": {
+      "n": 138,
+      "expR": -0.07
+     }
+    },
+    "quartersPositive": "0/5",
+    "byFold": [
+     {
+      "n": 73,
+      "expR": 0.043
+     },
+     {
+      "n": 129,
+      "expR": -0.065
+     },
+     {
+      "n": 90,
+      "expR": -0.105
+     },
+     {
+      "n": 141,
+      "expR": -0.079
+     }
+    ],
+    "bySetupSide": {
+     "ORB long": {
+      "n": 105,
+      "expR": 0.069
+     },
+     "ORB short": {
+      "n": 125,
+      "expR": -0.061
+     },
+     "VWAP reclaim long": {
+      "n": 144,
+      "expR": -0.013
+     },
+     "VWAP rejection short": {
+      "n": 59,
+      "expR": -0.397
+     }
+    },
+    "mainBar": {
+     "checks": {
+      "n>=150": true,
+      "expR>=+0.20 @0.05%": false,
+      "CI low>0 @0.05%": false,
+      "expR>0 @0.10%": false,
+      "positive quarters 0/5 (most)": false
+     },
+     "PASS": false
+    }
+   },
+   "V1_drop_vwap_rejection_short": {
+    "book5": {
+     "n": 382,
+     "win": 34.3,
+     "expR": -0.02,
+     "sumR": -7.66,
+     "ci95": [
+      -0.131,
+      0.092
+     ]
+    },
+    "book10": {
+     "n": 369,
+     "win": 32.2,
+     "expR": -0.101,
+     "sumR": -37.09,
+     "ci95": [
+      -0.212,
+      0.012
+     ]
+    },
+    "vwapRej5": {
+     "n": 0
+    },
+    "vwapRej10": {
+     "n": 0
+    },
+    "rest5": {
+     "n": 382,
+     "win": 34.3,
+     "expR": -0.02,
+     "sumR": -7.66,
+     "ci95": [
+      -0.127,
+      0.092
+     ]
+    },
+    "deltaVsBaseline5": {
+     "dSumR": 18.08,
+     "ci95": [
+      -0.37,
+      35.99
+     ]
+    },
+    "byQuarter": {
+     "2024Q2": {
+      "n": 22,
+      "expR": -0.257
+     },
+     "2024Q3": {
+      "n": 70,
+      "expR": -0.011
+     },
+     "2024Q4": {
+      "n": 101,
+      "expR": -0.0
+     },
+     "2025Q1": {
+      "n": 69,
+      "expR": 0.041
+     },
+     "2025Q2": {
+      "n": 120,
+      "expR": -0.033
+     }
+    },
+    "quartersPositive": "1/5",
+    "byFold": [
+     {
+      "n": 68,
+      "expR": -0.023
+     },
+     {
+      "n": 118,
+      "expR": -0.006
+     },
+     {
+      "n": 73,
+      "expR": -0.001
+     },
+     {
+      "n": 123,
+      "expR": -0.044
+     }
+    ],
+    "bySetupSide": {
+     "ORB long": {
+      "n": 105,
+      "expR": 0.069
+     },
+     "ORB short": {
+      "n": 127,
+      "expR": -0.076
+     },
+     "VWAP reclaim long": {
+      "n": 150,
+      "expR": -0.034
+     }
+    },
+    "mainBar": {
+     "checks": {
+      "n>=150": true,
+      "expR>=+0.20 @0.05%": false,
+      "CI low>0 @0.05%": false,
+      "expR>0 @0.10%": false,
+      "positive quarters 1/5 (most)": false
+     },
+     "PASS": false
+    }
+   },
+   "V2_vwap_rej_if_SPY_below_vwap_20m": {
+    "book5": {
+     "n": 416,
+     "win": 33.2,
+     "expR": -0.043,
+     "sumR": -17.69,
+     "ci95": [
+      -0.151,
+      0.069
+     ]
+    },
+    "book10": {
+     "n": 404,
+     "win": 30.9,
+     "expR": -0.136,
+     "sumR": -54.88,
+     "ci95": [
+      -0.246,
+      -0.023
+     ]
+    },
+    "vwapRej5": {
+     "n": 38,
+     "win": 18.4,
+     "expR": -0.348,
+     "sumR": -13.21,
+     "ci95": [
+      -0.709,
+      0.058
+     ]
+    },
+    "vwapRej10": {
+     "n": 39,
+     "win": 15.4,
+     "expR": -0.541,
+     "sumR": -21.11,
+     "ci95": [
+      -0.89,
+      -0.147
+     ]
+    },
+    "rest5": {
+     "n": 378,
+     "win": 34.7,
+     "expR": -0.012,
+     "sumR": -4.49,
+     "ci95": [
+      -0.127,
+      0.104
+     ]
+    },
+    "deltaVsBaseline5": {
+     "dSumR": 8.04,
+     "ci95": [
+      -2.97,
+      18.53
+     ]
+    },
+    "byQuarter": {
+     "2024Q2": {
+      "n": 22,
+      "expR": -0.257
+     },
+     "2024Q3": {
+      "n": 75,
+      "expR": 0.008
+     },
+     "2024Q4": {
+      "n": 108,
+      "expR": -0.033
+     },
+     "2025Q1": {
+      "n": 79,
+      "expR": -0.033
+     },
+     "2025Q2": {
+      "n": 132,
+      "expR": -0.049
+     }
+    },
+    "quartersPositive": "1/5",
+    "byFold": [
+     {
+      "n": 72,
+      "expR": 0.013
+     },
+     {
+      "n": 126,
+      "expR": -0.042
+     },
+     {
+      "n": 83,
+      "expR": -0.066
+     },
+     {
+      "n": 135,
+      "expR": -0.058
+     }
+    ],
+    "bySetupSide": {
+     "ORB long": {
+      "n": 105,
+      "expR": 0.069
+     },
+     "ORB short": {
+      "n": 125,
+      "expR": -0.061
+     },
+     "VWAP reclaim long": {
+      "n": 148,
+      "expR": -0.027
+     },
+     "VWAP rejection short": {
+      "n": 38,
+      "expR": -0.348
+     }
+    },
+    "mainBar": {
+     "checks": {
+      "n>=150": true,
+      "expR>=+0.20 @0.05%": false,
+      "CI low>0 @0.05%": false,
+      "expR>0 @0.10%": false,
+      "positive quarters 1/5 (most)": false
+     },
+     "PASS": false
+    }
+   },
+   "V3_vwap_rej_if_SPY_below_vwap_30m": {
+    "book5": {
+     "n": 413,
+     "win": 33.4,
+     "expR": -0.031,
+     "sumR": -12.95,
+     "ci95": [
+      -0.142,
+      0.082
+     ]
+    },
+    "book10": {
+     "n": 401,
+     "win": 31.2,
+     "expR": -0.124,
+     "sumR": -49.84,
+     "ci95": [
+      -0.236,
+      -0.009
+     ]
+    },
+    "vwapRej5": {
+     "n": 34,
+     "win": 20.6,
+     "expR": -0.247,
+     "sumR": -8.41,
+     "ci95": [
+      -0.672,
+      0.217
+     ]
+    },
+    "vwapRej10": {
+     "n": 35,
+     "win": 17.1,
+     "expR": -0.456,
+     "sumR": -15.97,
+     "ci95": [
+      -0.854,
+      -0.011
+     ]
+    },
+    "rest5": {
+     "n": 379,
+     "win": 34.6,
+     "expR": -0.012,
+     "sumR": -4.54,
+     "ci95": [
+      -0.125,
+      0.103
+     ]
+    },
+    "deltaVsBaseline5": {
+     "dSumR": 12.78,
+     "ci95": [
+      0.49,
+      26.01
+     ]
+    },
+    "byQuarter": {
+     "2024Q2": {
+      "n": 22,
+      "expR": -0.257
+     },
+     "2024Q3": {
+      "n": 75,
+      "expR": 0.008
+     },
+     "2024Q4": {
+      "n": 108,
+      "expR": -0.033
+     },
+     "2025Q1": {
+      "n": 78,
+      "expR": -0.019
+     },
+     "2025Q2": {
+      "n": 130,
+      "expR": -0.021
+     }
+    },
+    "quartersPositive": "1/5",
+    "byFold": [
+     {
+      "n": 72,
+      "expR": 0.013
+     },
+     {
+      "n": 126,
+      "expR": -0.042
+     },
+     {
+      "n": 82,
+      "expR": -0.054
+     },
+     {
+      "n": 133,
+      "expR": -0.031
+     }
+    ],
+    "bySetupSide": {
+     "ORB long": {
+      "n": 105,
+      "expR": 0.069
+     },
+     "ORB short": {
+      "n": 125,
+      "expR": -0.061
+     },
+     "VWAP reclaim long": {
+      "n": 149,
+      "expR": -0.028
+     },
+     "VWAP rejection short": {
+      "n": 34,
+      "expR": -0.247
+     }
+    },
+    "mainBar": {
+     "checks": {
+      "n>=150": true,
+      "expR>=+0.20 @0.05%": false,
+      "CI low>0 @0.05%": false,
+      "expR>0 @0.10%": false,
+      "positive quarters 1/5 (most)": false
+     },
+     "PASS": false
+    }
+   },
+   "V4_vwap_rej_if_SPY_below_vwap_40m": {
+    "book5": {
+     "n": 409,
+     "win": 33.5,
+     "expR": -0.035,
+     "sumR": -14.35,
+     "ci95": [
+      -0.143,
+      0.077
+     ]
+    },
+    "book10": {
+     "n": 397,
+     "win": 31.2,
+     "expR": -0.13,
+     "sumR": -51.43,
+     "ci95": [
+      -0.241,
+      -0.014
+     ]
+    },
+    "vwapRej5": {
+     "n": 29,
+     "win": 20.7,
+     "expR": -0.302,
+     "sumR": -8.76,
+     "ci95": [
+      -0.768,
+      0.226
+     ]
+    },
+    "vwapRej10": {
+     "n": 30,
+     "win": 16.7,
+     "expR": -0.549,
+     "sumR": -16.46,
+     "ci95": [
+      -0.985,
+      -0.046
+     ]
+    },
+    "rest5": {
+     "n": 380,
+     "win": 34.5,
+     "expR": -0.015,
+     "sumR": -5.59,
+     "ci95": [
+      -0.129,
+      0.102
+     ]
+    },
+    "deltaVsBaseline5": {
+     "dSumR": 11.38,
+     "ci95": [
+      0.08,
+      22.68
+     ]
+    },
+    "byQuarter": {
+     "2024Q2": {
+      "n": 22,
+      "expR": -0.257
+     },
+     "2024Q3": {
+      "n": 75,
+      "expR": 0.006
+     },
+     "2024Q4": {
+      "n": 108,
+      "expR": -0.033
+     },
+     "2025Q1": {
+      "n": 77,
+      "expR": -0.015
+     },
+     "2025Q2": {
+      "n": 127,
+      "expR": -0.035
+     }
+    },
+    "quartersPositive": "1/5",
+    "byFold": [
+     {
+      "n": 72,
+      "expR": 0.011
+     },
+     {
+      "n": 126,
+      "expR": -0.042
+     },
+     {
+      "n": 81,
+      "expR": -0.05
+     },
+     {
+      "n": 130,
+      "expR": -0.045
+     }
+    ],
+    "bySetupSide": {
+     "ORB long": {
+      "n": 105,
+      "expR": 0.069
+     },
+     "ORB short": {
+      "n": 125,
+      "expR": -0.061
+     },
+     "VWAP reclaim long": {
+      "n": 150,
+      "expR": -0.034
+     },
+     "VWAP rejection short": {
+      "n": 29,
+      "expR": -0.302
+     }
+    },
+    "mainBar": {
+     "checks": {
+      "n>=150": true,
+      "expR>=+0.20 @0.05%": false,
+      "CI low>0 @0.05%": false,
+      "expR>0 @0.10%": false,
+      "positive quarters 1/5 (most)": false
+     },
+     "PASS": false
+    }
+   }
+  },
+  "neighborB30": {
+   "center": "V3_vwap_rej_if_SPY_below_vwap_30m",
+   "centerExpR": -0.031,
+   "neighbors": [
+    {
+     "neighbor": "V2_vwap_rej_if_SPY_below_vwap_20m",
+     "n": 416,
+     "expR": -0.043,
+     "ok": false
+    },
+    {
+     "neighbor": "V4_vwap_rej_if_SPY_below_vwap_40m",
+     "n": 409,
+     "expR": -0.035,
+     "ok": false
+    }
+   ],
+   "PASS": false
+  },
+  "neighborA_drop": {
+   "center": "V1_drop_vwap_rejection_short",
+   "centerExpR": -0.02,
+   "neighbors": [
+    {
+     "neighbor": "V4_vwap_rej_if_SPY_below_vwap_40m",
+     "n": 409,
+     "expR": -0.035,
+     "ok": false
+    }
+   ],
+   "PASS": false
+  }
+ },
+ "test": {
+  "sessions": 357,
+  "variants": {
+   "V0_baseline": {
+    "book5": {
+     "n": 640,
+     "win": 34.1,
+     "expR": 0.039,
+     "sumR": 25.23,
+     "ci95": [
+      -0.062,
+      0.14
+     ]
+    },
+    "book10": {
+     "n": 627,
+     "win": 33.3,
+     "expR": -0.043,
+     "sumR": -26.77,
+     "ci95": [
+      -0.142,
+      0.062
+     ]
+    },
+    "vwapRej5": {
+     "n": 120,
+     "win": 30.0,
+     "expR": -0.019,
+     "sumR": -2.26,
+     "ci95": [
+      -0.271,
+      0.239
+     ]
+    },
+    "vwapRej10": {
+     "n": 124,
+     "win": 29.8,
+     "expR": -0.114,
+     "sumR": -14.08,
+     "ci95": [
+      -0.375,
+      0.159
+     ]
+    },
+    "rest5": {
+     "n": 520,
+     "win": 35.0,
+     "expR": 0.053,
+     "sumR": 27.49,
+     "ci95": [
+      -0.056,
+      0.161
+     ]
+    },
+    "byQuarter": {
+     "2025Q3": {
+      "n": 127,
+      "expR": 0.087
+     },
+     "2025Q4": {
+      "n": 123,
+      "expR": -0.063
+     },
+     "2026Q1": {
+      "n": 105,
+      "expR": 0.028
+     },
+     "2026Q2": {
+      "n": 118,
+      "expR": 0.013
+     },
+     "2026Q3": {
+      "n": 117,
+      "expR": 0.088
+     },
+     "2026Q4": {
+      "n": 50,
+      "expR": 0.144
+     }
+    },
+    "quartersPositive": "5/6",
+    "byFold": [
+     {
+      "n": 175,
+      "expR": 0.089
+     },
+     {
+      "n": 168,
+      "expR": -0.076
+     },
+     {
+      "n": 172,
+      "expR": 0.031
+     },
+     {
+      "n": 125,
+      "expR": 0.137
+     }
+    ],
+    "bySetupSide": {
+     "ORB long": {
+      "n": 137,
+      "expR": -0.041
+     },
+     "ORB short": {
+      "n": 180,
+      "expR": 0.174
+     },
+     "VWAP reclaim long": {
+      "n": 203,
+      "expR": 0.009
+     },
+     "VWAP rejection short": {
+      "n": 120,
+      "expR": -0.019
+     }
+    },
+    "mainBar": {
+     "checks": {
+      "n>=150": true,
+      "expR>=+0.20 @0.05%": false,
+      "CI low>0 @0.05%": false,
+      "expR>0 @0.10%": false,
+      "positive quarters 5/6 (most)": true
+     },
+     "PASS": false
+    }
+   },
+   "V1_drop_vwap_rejection_short": {
+    "book5": {
+     "n": 536,
+     "win": 34.5,
+     "expR": 0.032,
+     "sumR": 16.89,
+     "ci95": [
+      -0.073,
+      0.142
+     ]
+    },
+    "book10": {
+     "n": 519,
+     "win": 33.7,
+     "expR": -0.045,
+     "sumR": -23.11,
+     "ci95": [
+      -0.15,
+      0.063
+     ]
+    },
+    "vwapRej5": {
+     "n": 0
+    },
+    "vwapRej10": {
+     "n": 0
+    },
+    "rest5": {
+     "n": 536,
+     "win": 34.5,
+     "expR": 0.032,
+     "sumR": 16.89,
+     "ci95": [
+      -0.072,
+      0.138
+     ]
+    },
+    "deltaVsBaseline5": {
+     "dSumR": -8.34,
+     "ci95": [
+      -42.12,
+      23.58
+     ]
+    },
+    "byQuarter": {
+     "2025Q3": {
+      "n": 112,
+      "expR": 0.135
+     },
+     "2025Q4": {
+      "n": 103,
+      "expR": -0.089
+     },
+     "2026Q1": {
+      "n": 77,
+      "expR": 0.024
+     },
+     "2026Q2": {
+      "n": 108,
+      "expR": -0.056
+     },
+     "2026Q3": {
+      "n": 98,
+      "expR": 0.081
+     },
+     "2026Q4": {
+      "n": 38,
+      "expR": 0.191
+     }
+    },
+    "quartersPositive": "4/6",
+    "byFold": [
+     {
+      "n": 156,
+      "expR": 0.093
+     },
+     {
+      "n": 132,
+      "expR": -0.057
+     },
+     {
+      "n": 149,
+      "expR": -0.017
+     },
+     {
+      "n": 99,
+      "expR": 0.126
+     }
+    ],
+    "bySetupSide": {
+     "ORB long": {
+      "n": 137,
+      "expR": -0.041
+     },
+     "ORB short": {
+      "n": 181,
+      "expR": 0.172
+     },
+     "VWAP reclaim long": {
+      "n": 218,
+      "expR": -0.04
+     }
+    },
+    "mainBar": {
+     "checks": {
+      "n>=150": true,
+      "expR>=+0.20 @0.05%": false,
+      "CI low>0 @0.05%": false,
+      "expR>0 @0.10%": false,
+      "positive quarters 4/6 (most)": true
+     },
+     "PASS": false
+    }
+   },
+   "V2_vwap_rej_if_SPY_below_vwap_20m": {
+    "book5": {
+     "n": 614,
+     "win": 33.7,
+     "expR": 0.026,
+     "sumR": 15.89,
+     "ci95": [
+      -0.075,
+      0.128
+     ]
+    },
+    "book10": {
+     "n": 599,
+     "win": 33.4,
+     "expR": -0.049,
+     "sumR": -29.31,
+     "ci95": [
+      -0.152,
+      0.055
+     ]
+    },
+    "vwapRej5": {
+     "n": 89,
+     "win": 27.0,
+     "expR": -0.091,
+     "sumR": -8.12,
+     "ci95": [
+      -0.38,
+      0.207
+     ]
+    },
+    "vwapRej10": {
+     "n": 92,
+     "win": 29.3,
+     "expR": -0.151,
+     "sumR": -13.94,
+     "ci95": [
+      -0.45,
+      0.157
+     ]
+    },
+    "rest5": {
+     "n": 525,
+     "win": 34.9,
+     "expR": 0.046,
+     "sumR": 24.0,
+     "ci95": [
+      -0.059,
+      0.153
+     ]
+    },
+    "deltaVsBaseline5": {
+     "dSumR": -9.35,
+     "ci95": [
+      -30.92,
+      10.36
+     ]
+    },
+    "byQuarter": {
+     "2025Q3": {
+      "n": 124,
+      "expR": 0.107
+     },
+     "2025Q4": {
+      "n": 121,
+      "expR": -0.072
+     },
+     "2026Q1": {
+      "n": 97,
+      "expR": 0.001
+     },
+     "2026Q2": {
+      "n": 116,
+      "expR": -0.005
+     },
+     "2026Q3": {
+      "n": 109,
+      "expR": 0.021
+     },
+     "2026Q4": {
+      "n": 47,
+      "expR": 0.202
+     }
+    },
+    "quartersPositive": "4/6",
+    "byFold": [
+     {
+      "n": 171,
+      "expR": 0.093
+     },
+     {
+      "n": 164,
+      "expR": -0.072
+     },
+     {
+      "n": 163,
+      "expR": 0.003
+     },
+     {
+      "n": 116,
+      "expR": 0.098
+     }
+    ],
+    "bySetupSide": {
+     "ORB long": {
+      "n": 137,
+      "expR": -0.041
+     },
+     "ORB short": {
+      "n": 180,
+      "expR": 0.174
+     },
+     "VWAP reclaim long": {
+      "n": 208,
+      "expR": -0.008
+     },
+     "VWAP rejection short": {
+      "n": 89,
+      "expR": -0.091
+     }
+    },
+    "mainBar": {
+     "checks": {
+      "n>=150": true,
+      "expR>=+0.20 @0.05%": false,
+      "CI low>0 @0.05%": false,
+      "expR>0 @0.10%": false,
+      "positive quarters 4/6 (most)": true
+     },
+     "PASS": false
+    }
+   },
+   "V3_vwap_rej_if_SPY_below_vwap_30m": {
+    "book5": {
+     "n": 607,
+     "win": 33.8,
+     "expR": 0.023,
+     "sumR": 13.93,
+     "ci95": [
+      -0.076,
+      0.124
+     ]
+    },
+    "book10": {
+     "n": 592,
+     "win": 33.1,
+     "expR": -0.051,
+     "sumR": -30.12,
+     "ci95": [
+      -0.152,
+      0.055
+     ]
+    },
+    "vwapRej5": {
+     "n": 79,
+     "win": 26.6,
+     "expR": -0.115,
+     "sumR": -9.06,
+     "ci95": [
+      -0.417,
+      0.196
+     ]
+    },
+    "vwapRej10": {
+     "n": 83,
+     "win": 27.7,
+     "expR": -0.177,
+     "sumR": -14.71,
+     "ci95": [
+      -0.491,
+      0.141
+     ]
+    },
+    "rest5": {
+     "n": 528,
+     "win": 34.8,
+     "expR": 0.044,
+     "sumR": 22.99,
+     "ci95": [
+      -0.061,
+      0.151
+     ]
+    },
+    "deltaVsBaseline5": {
+     "dSumR": -11.3,
+     "ci95": [
+      -34.69,
+      9.92
+     ]
+    },
+    "byQuarter": {
+     "2025Q3": {
+      "n": 124,
+      "expR": 0.1
+     },
+     "2025Q4": {
+      "n": 120,
+      "expR": -0.064
+     },
+     "2026Q1": {
+      "n": 94,
+      "expR": 0.003
+     },
+     "2026Q2": {
+      "n": 116,
+      "expR": -0.038
+     },
+     "2026Q3": {
+      "n": 107,
+      "expR": 0.025
+     },
+     "2026Q4": {
+      "n": 46,
+      "expR": 0.234
+     }
+    },
+    "quartersPositive": "4/6",
+    "byFold": [
+     {
+      "n": 171,
+      "expR": 0.087
+     },
+     {
+      "n": 161,
+      "expR": -0.053
+     },
+     {
+      "n": 161,
+      "expR": -0.033
+     },
+     {
+      "n": 114,
+      "expR": 0.113
+     }
+    ],
+    "bySetupSide": {
+     "ORB long": {
+      "n": 137,
+      "expR": -0.041
+     },
+     "ORB short": {
+      "n": 180,
+      "expR": 0.174
+     },
+     "VWAP reclaim long": {
+      "n": 211,
+      "expR": -0.013
+     },
+     "VWAP rejection short": {
+      "n": 79,
+      "expR": -0.115
+     }
+    },
+    "mainBar": {
+     "checks": {
+      "n>=150": true,
+      "expR>=+0.20 @0.05%": false,
+      "CI low>0 @0.05%": false,
+      "expR>0 @0.10%": false,
+      "positive quarters 4/6 (most)": true
+     },
+     "PASS": false
+    }
+   },
+   "V4_vwap_rej_if_SPY_below_vwap_40m": {
+    "book5": {
+     "n": 602,
+     "win": 33.7,
+     "expR": 0.019,
+     "sumR": 11.55,
+     "ci95": [
+      -0.084,
+      0.123
+     ]
+    },
+    "book10": {
+     "n": 586,
+     "win": 33.3,
+     "expR": -0.052,
+     "sumR": -30.33,
+     "ci95": [
+      -0.156,
+      0.054
+     ]
+    },
+    "vwapRej5": {
+     "n": 73,
+     "win": 24.7,
+     "expR": -0.176,
+     "sumR": -12.85,
+     "ci95": [
+      -0.495,
+      0.152
+     ]
+    },
+    "vwapRej10": {
+     "n": 75,
+     "win": 26.7,
+     "expR": -0.215,
+     "sumR": -16.12,
+     "ci95": [
+      -0.554,
+      0.128
+     ]
+    },
+    "rest5": {
+     "n": 529,
+     "win": 35.0,
+     "expR": 0.046,
+     "sumR": 24.4,
+     "ci95": [
+      -0.061,
+      0.156
+     ]
+    },
+    "deltaVsBaseline5": {
+     "dSumR": -13.68,
+     "ci95": [
+      -38.62,
+      9.44
+     ]
+    },
+    "byQuarter": {
+     "2025Q3": {
+      "n": 123,
+      "expR": 0.084
+     },
+     "2025Q4": {
+      "n": 119,
+      "expR": -0.081
+     },
+     "2026Q1": {
+      "n": 93,
+      "expR": 0.03
+     },
+     "2026Q2": {
+      "n": 116,
+      "expR": -0.038
+     },
+     "2026Q3": {
+      "n": 107,
+      "expR": 0.025
+     },
+     "2026Q4": {
+      "n": 44,
+      "expR": 0.224
+     }
+    },
+    "quartersPositive": "4/6",
+    "byFold": [
+     {
+      "n": 170,
+      "expR": 0.076
+     },
+     {
+      "n": 160,
+      "expR": -0.057
+     },
+     {
+      "n": 160,
+      "expR": -0.026
+     },
+     {
+      "n": 112,
+      "expR": 0.107
+     }
+    ],
+    "bySetupSide": {
+     "ORB long": {
+      "n": 137,
+      "expR": -0.041
+     },
+     "ORB short": {
+      "n": 180,
+      "expR": 0.174
+     },
+     "VWAP reclaim long": {
+      "n": 212,
+      "expR": -0.006
+     },
+     "VWAP rejection short": {
+      "n": 73,
+      "expR": -0.176
+     }
+    },
+    "mainBar": {
+     "checks": {
+      "n>=150": true,
+      "expR>=+0.20 @0.05%": false,
+      "CI low>0 @0.05%": false,
+      "expR>0 @0.10%": false,
+      "positive quarters 4/6 (most)": true
+     },
+     "PASS": false
+    }
+   }
+  },
+  "neighborB30": {
+   "center": "V3_vwap_rej_if_SPY_below_vwap_30m",
+   "centerExpR": 0.023,
+   "neighbors": [
+    {
+     "neighbor": "V2_vwap_rej_if_SPY_below_vwap_20m",
+     "n": 614,
+     "expR": 0.026,
+     "ok": true
+    },
+    {
+     "neighbor": "V4_vwap_rej_if_SPY_below_vwap_40m",
+     "n": 602,
+     "expR": 0.019,
+     "ok": true
+    }
+   ],
+   "PASS": true
+  },
+  "neighborA_drop": {
+   "center": "V1_drop_vwap_rejection_short",
+   "centerExpR": 0.032,
+   "neighbors": [
+    {
+     "neighbor": "V4_vwap_rej_if_SPY_below_vwap_40m",
+     "n": 602,
+     "expR": 0.019,
+     "ok": true
+    }
+   ],
+   "PASS": true
+  }
+ },
+ "walkForwardB": {
+  "segments": [
+   {
+    "test": [
+     "2024-12-01",
+     "2025-02-28"
+    ],
+    "params": {
+     "N": 20
+    },
+    "trainExpR": 0.0283,
+    "n": 92,
+    "expR": -0.1284
+   },
+   {
+    "test": [
+     "2025-03-01",
+     "2025-05-31"
+    ],
+    "params": {
+     "N": 20
+    },
+    "trainExpR": -0.0191,
+    "n": 98,
+    "expR": -0.0199
+   },
+   {
+    "test": [
+     "2025-06-01",
+     "2025-08-31"
+    ],
+    "params": {
+     "N": 40
+    },
+    "trainExpR": -0.0534,
+    "n": 130,
+    "expR": -0.0583
+   },
+   {
+    "test": [
+     "2025-09-01",
+     "2025-11-30"
+    ],
+    "params": {
+     "N": 30
+    },
+    "trainExpR": -0.0101,
+    "n": 116,
+    "expR": 0.0245
+   },
+   {
+    "test": [
+     "2025-12-01",
+     "2026-02-28"
+    ],
+    "params": {
+     "N": 30
+    },
+    "trainExpR": 0.0015,
+    "n": 114,
+    "expR": 0.0311
+   },
+   {
+    "test": [
+     "2026-03-01",
+     "2026-05-31"
+    ],
+    "params": {
+     "N": 30
+    },
+    "trainExpR": 0.0278,
+    "n": 112,
+    "expR": -0.1907
+   },
+   {
+    "test": [
+     "2026-06-01",
+     "2026-08-31"
+    ],
+    "params": {
+     "N": 20
+    },
+    "trainExpR": -0.066,
+    "n": 109,
+    "expR": 0.2172
+   },
+   {
+    "test": [
+     "2026-09-01",
+     "2026-11-30"
+    ],
+    "params": {
+     "N": 20
+    },
+    "trainExpR": 0.0362,
+    "n": 74,
+    "expR": -0.0045
+   }
+  ],
+  "pooled": {
+   "n": 845,
+   "days": 391,
+   "meanR": -0.0153,
+   "ci95": [
+    -0.0995,
+    0.0704
+   ]
+  },
+  "checks": {
+   "pooled OOS expR>=0.1": false,
+   "pooled OOS CI low>0": false,
+   "OOS segments positive 3/8 (most)": false
+  },
+  "PASS": false
+ }
+}
