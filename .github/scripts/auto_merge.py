@@ -6,14 +6,16 @@ ships on the runner. GH_TOKEN comes from the workflow. Nothing here prints a tok
 
 Decision order for one pull request:
   1. Not ours (draft, closed, fork, wrong base, wrong author): do nothing.
-  2. Guarded (touches a protected path, or carries a hold label): add the
-     needs-director label and stop. Director merges these by hand.
+  2. Carries a hold label (needs-director, do-not-merge, hold): stop and leave
+     it alone. Guarded (touches a protected path): add the needs-director label
+     and stop. Director merges these by hand.
   3. Checks still running: wait (pull_request mode) or stop (workflow_run mode).
   4. Checks failed: add needs-director and say why, once.
   5. The ci-gate check has not concluded success on the head commit: do not
      merge. Missing or still running counts as pending; any other conclusion
      (or a legacy status that is not success) adds needs-director.
-  6. Mergeable and green: squash-merge at the exact head SHA, then dispatch
+  6. Mergeable and green: re-fetch the PR and stop if it is now a draft, closed
+     or carries a hold label; otherwise squash-merge at the exact head SHA, then dispatch
      pages.yml, because a merge made with GITHUB_TOKEN does not start it.
 """
 import argparse
@@ -236,11 +238,14 @@ def handle(number, wait_seconds, grace):
         print(f"PR #{number}: skipped ({skip})")
         return 0
     held = hold_labels(pr)
+    if held:
+        # A hold label (needs-director, do-not-merge, hold) means a person
+        # decides. Leave the PR and its labels alone.
+        print(f"PR #{number}: held by label {', '.join(held)}; not merged")
+        return 0
     reasons = guard_reasons(changed_paths(number))
-    if reasons or [h for h in held if h != LABEL]:
-        why = ("it touches " + ", ".join(reasons)) if reasons else (
-            "it carries label " + ", ".join(h for h in held if h != LABEL))
-        flag(number, why)
+    if reasons:
+        flag(number, "it touches " + ", ".join(reasons))
         return 0
     sha = pr["headRefOid"]
     state, names = settle(sha, wait_seconds, grace)
@@ -248,7 +253,7 @@ def handle(number, wait_seconds, grace):
         print(f"PR #{number}: checks still running ({', '.join(names)}); a later run will retry")
         return 0
     pr = view(number)  # fresh: head may have moved while we waited
-    if pr["headRefOid"] != sha or pr_skip_reason(pr):
+    if pr["headRefOid"] != sha or pr_skip_reason(pr) or hold_labels(pr):
         print(f"PR #{number}: changed while waiting; a later run will decide")
         return 0
     if state == "failed":
@@ -267,8 +272,20 @@ def handle(number, wait_seconds, grace):
     if pr.get("mergeable") != "MERGEABLE" or pr.get("mergeStateStatus") not in ("CLEAN", "HAS_HOOKS", "UNSTABLE"):
         flag(number, f"not mergeable ({pr.get('mergeable')}/{pr.get('mergeStateStatus')})")
         return 0
-    unflag(number, pr)
-    merge(number, pr)
+    # Final check at merge time: re-fetch the PR right before merging, so a
+    # draft or a hold label (needs-director, do-not-merge, hold) added while
+    # this run was deciding always stops the merge. Never remove a label.
+    fresh = view(number)
+    stop = pr_skip_reason(fresh)
+    if not stop and fresh["headRefOid"] != sha:
+        stop = "head moved"
+    held = hold_labels(fresh)
+    if not stop and held:
+        stop = "held by label " + ", ".join(held)
+    if stop:
+        print(f"PR #{number}: not merged at final check ({stop})")
+        return 0
+    merge(number, fresh)
     return 0
 
 
