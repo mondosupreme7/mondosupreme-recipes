@@ -19,7 +19,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 330
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,6 +28,19 @@ jobs:
 
       - name: Install numpy and pandas
         run: python3 -m pip install --quiet numpy pandas
+
+      - name: Wait for Alpaca data API (maintenance window 2-8 PM ET on 2026-12-12)
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          for i in $(seq 1 75); do
+            code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' -H "APCA-API-KEY-ID: $ALPACA_API_KEY_ID" -H "APCA-API-SECRET-KEY: $ALPACA_API_SECRET_KEY" 'https://data.alpaca.markets/v2/stocks/bars?symbols=SPY&timeframe=1Day&limit=1&feed=iex')
+            echo "probe $i http $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 180
+          done
+          echo "Alpaca data API still unavailable"; exit 1
 
       - name: Fetch IEX 1-minute bars
         env:
