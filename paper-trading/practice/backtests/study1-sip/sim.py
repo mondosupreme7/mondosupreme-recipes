@@ -48,6 +48,14 @@ def run_day(day, var, slippage, base_equity=1000.0, min_cov=0.85):
     cash = base_equity; open_pos = []; closed = []; blocked = {}
     dd = dict(trades=0, realized=0.0, halted=False, traded=[])
     spy_trend = day['spy']['priorTrendUp']
+    # SPY persistence below its own session VWAP (VWAP-rejection study): minutes of the unbroken run of 1-min closes
+    # below the running VWAP that ends at each SPY bar (time span first..last bar, inclusive). Used only by var['spy_below_min'].
+    spy_run = []
+    for k, x in enumerate(bars['SPY']):
+        if x['c'] < vw['SPY'][k]:
+            spy_run.append(spy_run[-1] if (k and spy_run[-1] is not None) else x['t'])
+        else:
+            spy_run.append(None)
     or_end = st['open'] + timedelta(minutes=R['or_minutes'])
 
     def close_pos(p, px, dt, reason):
@@ -146,6 +154,10 @@ def run_day(day, var, slippage, base_equity=1000.0, min_cov=0.85):
                 if trig < R['short_min_price']: block(s, setup, 'shorts: under $10'); continue
                 if n.get('rule201PrevDay') or low_today <= 0.9 * n['prevClose']: block(s, setup, 'shorts: Rule 201'); continue
                 if not sb[i - 1]['c'] < vw[s][i - 1]: block(s, setup, 'shorts: not below own VWAP'); continue
+                if setup == 'VWAP rejection' and var.get('spy_below_min'):
+                    st0 = spy_run[spy_i - 1]
+                    if st0 is None or (bars['SPY'][spy_i - 1]['t'] - st0) / 60 + 1 < var['spy_below_min']:
+                        block(s, setup, 'VWAP rejection: SPY below VWAP < %d min' % var['spy_below_min']); continue
             lng = side == 'long'
             base = max(trig, b['o']) if lng else min(trig, b['o'])
             entry = base * (1 + slippage if lng else 1 - slippage)
